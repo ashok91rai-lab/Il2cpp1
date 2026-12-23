@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">IL2CPP Toolkit</string>
+    <string name="nav_dumper">Metadata Dumper</string>
+    <string name="nav_analyzer">Static Analyzer</string>
+    <string name="nav_dumper_short">Dumper</string>
+    <string name="nav_analyzer_short">Analyzer</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_content_desc">Open settings and engine status</string>
+    <string name="close_content_desc">Close</string>
+    <string name="search_content_desc">Search</string>
+    <string name="clear_search_content_desc">Clear search</string>
+    <string name="cancel_analysis">Cancel</string>
+    <string name="engine_status_kotlin">Kotlin Engine</string>
+    <string name="engine_status_rust">Rust JNI</string>
+    <string name="export_all_zip">Export Bundle (.zip)</string>
+</resources>

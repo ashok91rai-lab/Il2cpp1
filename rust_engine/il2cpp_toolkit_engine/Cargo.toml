@@ -1,0 +1,32 @@
+[package]
+name = "il2cpp_toolkit_engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Safe, bounds-checked ELF32/64 and Unity IL2CPP global-metadata.dat static analysis library with optional Android JNI bindings."
+
+[lib]
+name = "il2cpp_toolkit_engine"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["jni-bindings"]
+jni-bindings = ["dep:jni"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+jni = { version = "0.21", optional = true }
+
+# Note on optional il2cpp_dumper crate integration:
+# Published crate `il2cpp_dumper` (MIT license) exists on crates.io and targets ARM32/ARM64 ELF
+# parsing. This standalone library avoids assuming undocumented crate APIs and keeps all parsing
+# strictly bounds-checked, zero-unsafe, and offline-verifiable. Enable or wrap `il2cpp_dumper`
+# explicitly once pinned and audited in a Rust/NDK build environment.
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = "symbols"
